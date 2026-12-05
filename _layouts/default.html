@@ -1,11 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>{{ site.title }}</title>
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <meta charset="UTF-8">
+    <title>{{ page.title | default: site.title }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
     <script>
       window.MathJax = {
         tex: {
@@ -16,31 +15,20 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
-      body, section {
+      .main-content {
         font-size: 16px;
         line-height: 1.7;
-        color: #333;
       }
-      section h1 {
-        font-size: 28px;
-      }
-      section h2 {
-        font-size: 22px;
-      }
-      section h3 {
-        font-size: 18px;
-      }
-    </style>    
+    </style>
   </head>
   <body>
-    <div class="wrapper">
-      <header>
-        <h1><a href="{{ "/" | absolute_url }}">{{ site.title }}</a></h1>
-        <p>{{ site.description }}</p>
-      </header>
-      <section>
-        {{ content }}
-      </section>
-    </div>
+    <header class="page-header" role="banner">
+      <h1 class="project-name"><a href="{{ '/' | relative_url }}" style="color: white; text-decoration: none;">{{ site.title }}</a></h1>
+      <h2 class="project-tagline">{{ site.description }}</h2>
+    </header>
+
+    <main id="content" class="main-content" role="main">
+      {{ content }}
+    </main>
   </body>
 </html>
