@@ -121,6 +121,17 @@ Notice how the isotropic $\frac{2}{3}k$ terms cancel out ($\frac{2}{3}ka - \frac
 
 $$P_k = 4\nu_t a^2 = 2\nu_t S_{ij} S_{ij}$$
 
+To see why $k$ grows faster than $\varepsilon$ can dissipate it, substitute the standard eddy viscosity definition ($$\nu_t = C_\mu \frac{k^2}{\varepsilon}$$) into both transport equations:
+1. **Net source in the $k$-equation (Production minus Dissipation):**
+   $$\frac{Dk}{Dt} \sim P_k - \varepsilon = 4 C_\mu \frac{k^2}{\varepsilon} a^2 - \varepsilon$$
+
+2. **Net source in the $\varepsilon$-equation (Expanding $P_\varepsilon$ step by step):**
+   In the standard $\varepsilon$-equation, the production of dissipation ($P_\varepsilon$) is modeled by scaling $P_k$ with the inverse turbulent time scale ($\frac{\varepsilon}{k}$):
+   $$P_\varepsilon = C_{\varepsilon 1} \frac{\varepsilon}{k} P_k = C_{\varepsilon 1} \frac{\varepsilon}{k} \left(4 C_\mu \frac{k^2}{\varepsilon} a^2\right) = 4 C_{\varepsilon 1} C_\mu k a^2$$
+   Putting $P_\varepsilon$ together with the destruction term gives the full $\varepsilon$-source:
+   $$\frac{D\varepsilon}{Dt} \sim P_\varepsilon - C_{\varepsilon 2} \frac{\varepsilon^2}{k} = 4 C_{\varepsilon 1} C_\mu k a^2 - C_{\varepsilon 2} \frac{\varepsilon^2}{k}$$
+
+
 In real physics, a stagnation point has irrotational straining (pure stretching/compression with zero rotation $\Omega_{ij} = 0$), which generates very little turbulence. Because Boussinesq ties normal stress anisotropy linearly to strain rate ($S_{ij}$), $P_k$ scales with $S^2$ (strain squared). As $k$ grows, $\nu_t \propto k^2/\varepsilon$ grows, which makes $P_k$ grow even faster—creating a runaway feedback loop that floods the stagnation region with fake turbulence.
 
 ## Step 5: Adding True Anisotropy (How CFD Fixes the Anomaly)
