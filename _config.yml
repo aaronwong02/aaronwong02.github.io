@@ -1,3 +1,3 @@
-title: Aaron's Blog
-description: A place where I post my stuff.
-theme: minima
+title: Aaron Wong | CFD & PINN
+description: Notes on Physics-Informed Neural Networks (PINNs), turbulence modeling, and computational fluid dynamics.
+theme: jekyll-theme-minimal
