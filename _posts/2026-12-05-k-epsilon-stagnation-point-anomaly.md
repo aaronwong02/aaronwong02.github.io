@@ -40,31 +40,42 @@ $$S_{ij} = \frac{1}{2}\left(\frac{\partial U_i}{\partial x_j} + \frac{\partial U
 
 ## Step 2: Why We Must Subtract $-\frac{2}{3} \rho k \delta_{ij}$
 
-If we stop at $$-\rho \overline{u'_i u'_j} = 2 \mu_t S_{ij}$$, the equation breaks a fundamental mathematical identity. Written out as a $3 \times 3$ matrix, this incomplete equation looks like:
+If we stop at $$-\rho \overline{u'_i u'_j} = 2 \mu_t S_{ij} = \mu_t\left(\frac{\partial U_i}{\partial x_j} + \frac{\partial U_j}{\partial x_i}\right)$$, the equation breaks both a fundamental mathematical identity and basic turbulence physics. Written out as a $3 \times 3$ matrix, this incomplete equation looks like:
 
 $$-\rho \begin{bmatrix} \overline{u'^2} & \overline{u'v'} & \overline{u'w'} \\ \overline{v'u'} & \overline{v'^2} & \overline{v'w'} \\ \overline{w'u'} & \overline{w'v'} & \overline{w'^2} \end{bmatrix} \stackrel{?}{=} 2\mu_t \begin{bmatrix} S_{xx} & S_{xy} & S_{xz} \\ S_{yx} & S_{yy} & S_{yz} \\ S_{zx} & S_{zy} & S_{zz} \end{bmatrix}$$
 
-Let's check what happens when we take the **trace** (the sum of the main diagonal entries, setting $i = j$) of both matrices for an incompressible flow ($$\nabla \cdot \mathbf{U} = S_{xx} + S_{yy} + S_{zz} = 0$$):
+### 1. The Mathematical Contradiction (Trace Mismatch)
+Let's take the **trace** (the sum of the main diagonal entries, setting $i = j = 1, 2, 3$) of both matrices:
 
-* **Left-hand side (Sum of True Reynolds Normal Stresses):**
-  $$-\rho \left(\overline{u'^2} + \overline{v'^2} + \overline{w'^2}\right) = -2\rho k$$
-  *(By definition, turbulent kinetic energy is $k = \frac{1}{2}\overline{u'_i u'_i}$.)*
+* **Right-hand side (Modeled Strain Diagonal):**
+  $$\text{Trace}_{\text{RHS}} = 2\mu_t \left(S_{xx} + S_{yy} + S_{zz}\right) = 2\mu_t \left(\frac{\partial U_1}{\partial x_1} + \frac{\partial U_2}{\partial x_2} + \frac{\partial U_3}{\partial x_3}\right) = 2\mu_t (\nabla \cdot \mathbf{U})$$
+  For an incompressible flow, continuity dictates that $\nabla \cdot \mathbf{U} = 0$, so the diagonal terms sum to **$0$**.
 
-* **Right-hand side (Sum of Diagonal Strain Rates):**
-  $$2\mu_t \left(S_{xx} + S_{yy} + S_{zz}\right) = 2\mu_t (0) = 0$$
+* **Left-hand side (True Reynolds Stress Trace & TKE Definition):**
+  By definition, turbulent kinetic energy is half the trace of the velocity fluctuation covariance tensor:
+  $$k = \frac{1}{2}\overline{u'_i u'_i} = \frac{1}{2}\left(\overline{u'^2} + \overline{v'^2} + \overline{w'^2}\right)$$
+  Multiplying by $-2\rho$ shows that the true trace of the Reynolds stress tensor must equal **$-2\rho k$**:
+  $$\text{Trace}_{\text{LHS}} = -\rho \left(\overline{u'^2} + \overline{v'^2} + \overline{w'^2}\right) = -2\rho k$$
 
-We have a contradiction: $-2\rho k = 0$, which would mean turbulence cannot exist!
+Comparing both sides gives an impossible contradiction: **$-2\rho k = 0$**, which would mean turbulent fluctuations cannot exist!
 
-To fix this trace mismatch, we subtract an isotropic normal stress term divided equally among the three diagonal directions ($x, y, z$):
+### 2. Why This Matters Physically
+In real flows—especially near-isotropic turbulence or regions with weak mean velocity gradients—the normal stresses ($\overline{u'^2}, \overline{v'^2}, \overline{w'^2}$) are large and positive even when mean strain rates ($\frac{\partial U_i}{\partial x_i}$) are near zero. Without an isotropic diagonal term, the model falsely predicts zero normal stress in uniform or weakly strained flows.
 
-$$-\rho \overline{u'_i u'_j} = \underbrace{2\mu_t S_{ij}}_{\text{Anisotropic (Deviatoric) Part}} - \underbrace{\frac{2}{3}\rho k \delta_{ij}}_{\text{Isotropic Part}}$$
+### 3. Restoring the Trace: Where $-\frac{2}{3}\rho k \delta_{ij}$ Comes From
+To restore the missing trace ($-2\rho k$) without favoring any coordinate axis, we divide that isotropic normal stress equally across all **3 spatial dimensions** ($x, y, z$) using the Kronecker delta ($\delta_{ij}$):
 
-Now, when you take the trace of this modeled Reynolds stress tensor ($$\delta_{ii} = 1 + 1 + 1 = 3$$), the right-hand side becomes $$0 - \frac{2}{3}\rho k (3) = -2\rho k$$, matching the trace of the true Reynolds stress tensor on the left-hand side identically.
+$$\text{Isotropic Normal Stress per Direction} = \frac{-2\rho k}{3} = -\frac{2}{3}\rho k$$
 
-### Where the $\frac{2}{3}$ Comes From (and Why It Acts Like Pressure)
-* **Why the $2$?** From the definition of turbulent kinetic energy, $$k = \frac{1}{2}\left(\overline{u'^2} + \overline{v'^2} + \overline{w'^2}\right)$$, the sum of all three velocity fluctuation variances equals **$2k$**.
-* **Why divide by $3$?** Because the isotropic part has no directional preference, that total turbulent energy ($2\rho k$) is split equally across all **3 coordinate directions** ($x, y, z$), giving $\frac{2}{3}\rho k$ on each diagonal entry. When you take the trace of the modeled Reynolds stress tensor ($$\delta_{ii} = 1 + 1 + 1 = 3$$), the right-hand side becomes $$0 - \frac{2}{3}\rho k (3) = -2\rho k$$, matching the trace of the true Reynolds stress tensor on the left-hand side identically.
-* **Why it acts like a pressure term:** In the RANS momentum equations, taking the divergence of a diagonal Kronecker-delta term gives a pure gradient: $$\frac{\partial}{\partial x_j}\left(-\frac{2}{3}\rho k \delta_{ij}\right) = -\frac{\partial}{\partial x_i}\left(\frac{2}{3}\rho k\right)$$. Mathematically, this behaves identically to static pressure ($-\frac{\partial P}{\partial x_i}$), which is why CFD solvers lump it directly into a "modified pressure" ($P^* = P + \frac{2}{3}\rho k$).
+Adding this back gives the complete Boussinesq hypothesis:
+
+$$-\rho \overline{u'_i u'_j} = \underbrace{2\mu_t S_{ij}}_{\text{Anisotropic (Deviatoric) Part}} - \underbrace{\frac{2}{3}\rho k \delta_{ij}}_{\text{Isotropic (Turbulent Pressure) Part}}$$
+
+* **Trace check:** Taking the trace of this complete modeled tensor ($\delta_{ii} = 1 + 1 + 1 = 3$) gives $0 - \frac{2}{3}\rho k (3) = -2\rho k$, matching the true Reynolds stress trace on the left-hand side identically.
+* **Why it acts like a pressure term:** In the RANS momentum equations, taking the divergence of a diagonal Kronecker-delta term produces a pure gradient:
+  $$\frac{\partial}{\partial x_j}\left(-\frac{2}{3}\rho k \delta_{ij}\right) = -\frac{\partial}{\partial x_i}\left(\frac{2}{3}\rho k\right)$$
+  Mathematically, this behaves identically to static pressure ($-\frac{\partial P}{\partial x_i}$), which is why CFD solvers lump it directly into a "modified pressure" ($P^* = P + \frac{2}{3}\rho k$).
+
 
 ## Step 3: Splitting the Hypothesis — Anisotropic vs. Isotropic Parts
 
