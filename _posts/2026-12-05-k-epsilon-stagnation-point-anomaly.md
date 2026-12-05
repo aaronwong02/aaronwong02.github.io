@@ -59,6 +59,27 @@ Now, when you take the trace ($\delta_{ii} = 1 + 1 + 1 = 3$), the right-hand sid
 
 ## Step 3: Splitting the Hypothesis — Anisotropic vs. Isotropic Parts
 
+## Step 3: Splitting the Hypothesis — Anisotropic vs. Isotropic Parts
+
+To see why the front and back halves of the Boussinesq equation play two completely different physical roles, let's expand the full $3 \times 3$ Reynolds stress tensor ($-\rho \overline{u'_i u'_j}$) into its individual matrix components:
+
+$$-\rho \begin{bmatrix} \overline{u'^2} & \overline{u'v'} & \overline{u'w'} \\ \overline{v'u'} & \overline{v'^2} & \overline{v'w'} \\ \overline{w'u'} & \overline{w'v'} & \overline{w'^2} \end{bmatrix} = \underbrace{2\mu_t \begin{bmatrix} S_{xx} & S_{xy} & S_{xz} \\ S_{yx} & S_{yy} & S_{yz} \\ S_{zx} & S_{zy} & S_{zz} \end{bmatrix}}_{\text{Front: Anisotropic (Deviatoric) Part}} - \underbrace{\frac{2}{3}\rho k \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}}_{\text{Back: Isotropic Part}}$$
+
+Looking at each matrix entry side by side makes the physics crystal clear:
+
+### 1. Why the Front Matrix ($$2\mu_t S_{ij}$$) is Anisotropic
+* **Every entry can be different:** Because the flow stretches and shears at different rates in different directions ($S_{xx} \neq S_{yy} \neq S_{zz}$, and shear terms like $S_{xy} \neq 0$), each component of this matrix takes a different value. That directional dependence is the literal definition of **anisotropy**.
+* **Diagonal vs. Off-Diagonal roles:**
+  * The **off-diagonal terms** ($2\mu_t S_{xy}, 2\mu_t S_{xz}, \dots$) create **turbulent shear stresses** ($-\rho\overline{u'v'}$), which bend and twist the fluid layers.
+  * The **diagonal terms** ($2\mu_t S_{xx}, 2\mu_t S_{yy}, 2\mu_t S_{zz}$) stretch or compress the normal stresses along $x$, $y$, and $z$.
+* **Zero net energy change:** Because continuity forces the diagonal sum to be zero ($S_{xx} + S_{yy} + S_{zz} = 0$), this matrix only *redistributes* turbulent energy from one direction to another without changing the total kinetic energy $k$.
+
+### 2. Why the Back Matrix ($$-\frac{2}{3}\rho k \delta_{ij}$$) is Isotropic
+* **Identical in every direction:** Multiplying $-\frac{2}{3}\rho k$ by the Kronecker delta ($\delta_{ij}$) puts the exact same value ($-\frac{2}{3}\rho k$) on all three diagonal entries ($xx, yy, zz$) and $0$ everywhere off the diagonal:
+  $$\begin{bmatrix} -\frac{2}{3}\rho k & 0 & 0 \\ 0 & -\frac{2}{3}\rho k & 0 \\ 0 & 0 & -\frac{2}{3}\rho k \end{bmatrix}$$
+* **Acts like a uniform "turbulent pressure":** Because the diagonal entries are identical regardless of how you rotate your coordinate axes, this term is **isotropic** (direction-independent) and contributes **zero shear stress** ($\overline{u'v'} = 0$).
+* **Purely spherical turbulence at rest:** If there is no mean velocity gradient ($S_{ij} = 0$), the front matrix vanishes completely, leaving $\overline{u'^2} = \overline{v'^2} = \overline{w'^2} = \frac{2}{3}k$—meaning Boussinesq assumes unstrained turbulence is an equal, spherical ball of fluctuations in all three directions.
+
 Looking closely at the complete Boussinesq equation, the front and back halves play two completely different physical roles:
 
 1. **The Front Part ($2\mu_t S_{ij}$) — The Anisotropic (Deviatoric) Part:**
