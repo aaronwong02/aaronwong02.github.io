@@ -4,16 +4,6 @@ title: "Why Streamfunctions Shine in 2D PINNs—And Why They Fall Flat in 3D"
 date: 2026-12-05
 ---
 
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']]
-    }
-  };
-</script>
-<script id="MathJax-script" async src="https://jsdelivr.net"></script>
-
 If you have ever trained a Physics-Informed Neural Network (PINN) to solve the incompressible Navier-Stokes equations without labeled data, you have probably run into the same headache: mass conservation.
 
 In a standard PINN, the neural network directly predicts velocity and pressure—$(u, v, p)$ in 2D, or $(u, v, w, p)$ in 3D—and we add the continuity equation ($\nabla \cdot \mathbf{v} = 0$) as a penalty term in the loss function. Because it is only a "soft" constraint, the network almost always leaves behind small, non-zero continuity residuals. Fluid subtly appears out of nowhere or vanishes into thin air.
