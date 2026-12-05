@@ -40,7 +40,7 @@ $$S_{ij} = \frac{1}{2}\left(\frac{\partial U_i}{\partial x_j} + \frac{\partial U
 
 ## Step 2: Why We Must Subtract $-\frac{2}{3} \rho k \delta_{ij}$
 
-If we stop at $-\rho \overline{u'_i u'_j} = 2 \mu_t S_{ij}$, the equation breaks a fundamental mathematical identity. Let's check what happens when we take the trace (the sum of the diagonal normal stresses, setting $i = j$) of both sides for an incompressible flow ($\nabla \cdot \mathbf{U} = S_{ii} = 0$):
+If we stop at $$-\rho \overline{u'_i u'_j} = 2 \mu_t S_{ij}$$, the equation breaks a fundamental mathematical identity. Let's check what happens when we take the trace (the sum of the diagonal normal stresses, setting $$i = j$$) of both sides for an incompressible flow ($$\nabla \cdot \mathbf{U} = S_{ii} = 0$$):
 
 * **Left-hand side (True Reynolds Normal Stresses):**
   $$-\rho \overline{u'_i u'_i} = -\rho \left(\overline{u'^2} + \overline{v'^2} + \overline{w'^2}\right) = -2\rho k$$
