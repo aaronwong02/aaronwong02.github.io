@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Reality Check on PINNs in Computational Mechanics: Where They Fail, Where They Shine, and What Comes Next"
+title: "Reality Check on PINNs: Loss Landscape & Failure Modes"
 date: 2026-12-06
 tags: [PINNs, Scientific-ML, Computational-Mechanics, CFD, FEM, Neural-Operators]
 ---
@@ -9,7 +9,7 @@ Physics-Informed Neural Networks (PINNs) promise an attractive shortcut in compu
 
 In a critical review published in *Archives of Computational Methods in Engineering* (2026), **Sanjalawe, Al-E’mari, and Makhadmeh** cut through the hype—including the widespread "weak-baseline" reporting bias where learned solvers are compared against unoptimized or low-order classical schemes—by framing PINN training in the rigorous language of numerical analysis, Neural Tangent Kernels (NTK), and Sobolev-norm stability bounds.
 
-Below is a deeper breakdown of their core findings, diagnostics, and architectural takeaways.
+Below is a list of their core findings, diagnostics, and architectural takeaways.
 
 ---
 
