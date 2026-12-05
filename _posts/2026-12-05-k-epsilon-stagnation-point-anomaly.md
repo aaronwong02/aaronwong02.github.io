@@ -12,6 +12,24 @@ In Computational Fluid Dynamics (CFD), this is known as the **stagnation point a
 
 When we time-average the Navier-Stokes equations (RANS), we get an extra unknown term called the Reynolds stress tensor, $-\rho \overline{u'_i u'_j}$, which represents how turbulent velocity fluctuations transport momentum.
 
+Joseph Boussinesq directly modeled his eddy viscosity hypothesis in 1877 on Newton's law of viscosity (and kinetic gas theory). He noticed a striking physical parallel between how microscopic molecules transfer momentum in laminar flow and how macroscopic eddies mix momentum in turbulent flow:
+
+### The Analogy: Molecular Viscosity vs. Eddy Viscosity
+
+* **Newton's Law of Viscosity (Molecular):** In laminar flow, individual molecules collide randomly across velocity gradients, creating a viscous shear stress proportional to the strain rate:
+  $$\tau_{ij}^{\text{viscous}} = 2\mu S_{ij}$$
+
+* **Boussinesq's Hypothesis (Turbulent):** Boussinesq proposed that chaotic swirling eddies act like giant "super-molecules," transferring momentum across mean velocity gradients in the exact same linear way:
+  $$\tau_{ij}^{\text{Reynolds}} = -\rho \overline{u'_i u'_j} = 2\mu_t S_{ij} - \frac{2}{3}\rho k\delta_{ij}$$
+
+### The Catch: Fluid Property vs. Flow Property
+
+While the mathematical form mimics Newton's law of viscosity, Boussinesq recognized one critical difference:
+
+* **Molecular viscosity ($\mu$)** is an intrinsic property of the fluid (water, air, oil) determined by temperature and pressure.
+* **Eddy viscosity ($\mu_t$)** is a property of the flow itself—it changes from point to point depending on the size and speed of the local turbulent eddies.
+
+
 In 1877, Joseph Boussinesq proposed a simple analogy: just as molecular viscosity ($\mu$) resists fluid deformation via viscous stresses proportional to the mean strain rate, turbulent eddies act like a macroscopic "eddy viscosity" ($\mu_t$) that mixes momentum proportionally to the mean strain-rate tensor ($S_{ij}$):
 
 $$-\rho \overline{u'_i u'_j} \propto 2\mu_t S_{ij}$$
