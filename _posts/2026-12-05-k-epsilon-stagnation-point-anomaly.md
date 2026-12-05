@@ -1,0 +1,103 @@
+---
+layout: post
+title: "Why k-ε Models Blow Up at Stagnation Points: From Boussinesq’s Hypothesis to the Stagnation Anomaly"
+date: 2026-12-05
+---
+
+If you have ever run a standard $k\text{-}\varepsilon$ turbulence model on an airfoil, a blunt building, or an impinging jet, you have probably seen a strange phenomenon: a massive, unphysical spike in turbulent kinetic energy ($k$) right at the stagnation point where the flow hits the nose.
+
+In Computational Fluid Dynamics (CFD), this is known as the **stagnation point anomaly** (or Kato–Launder anomaly). To understand why it happens—and how to fix it—we have to trace it all the way back to the foundation of RANS modeling: the Boussinesq eddy viscosity hypothesis.
+
+## Step 1: Deriving the Boussinesq Eddy Viscosity Hypothesis
+
+When we time-average the Navier-Stokes equations (RANS), we get an extra unknown term called the Reynolds stress tensor, $-\rho \overline{u'_i u'_j}$, which represents how turbulent velocity fluctuations transport momentum.
+
+In 1877, Joseph Boussinesq proposed a simple analogy: just as molecular viscosity ($\mu$) resists fluid deformation via viscous stresses proportional to the mean strain rate, turbulent eddies act like a macroscopic "eddy viscosity" ($\mu_t$) that mixes momentum proportionally to the mean strain-rate tensor ($S_{ij}$):
+
+$$-\rho \overline{u'_i u'_j} \propto 2\mu_t S_{ij}$$
+
+where the mean strain-rate tensor is defined as:
+
+$$S_{ij} = \frac{1}{2}\left(\frac{\partial U_i}{\partial x_j} + \frac{\partial U_j}{\partial x_i}\right)$$
+
+## Step 2: Why We Must Subtract $-\frac{2}{3} \rho k \delta_{ij}$
+
+If we stop at $-\rho \overline{u'_i u'_j} = 2 \mu_t S_{ij}$, the equation breaks a fundamental mathematical identity. Let's check what happens when we take the trace (the sum of the diagonal normal stresses, setting $i = j$) of both sides for an incompressible flow ($\nabla \cdot \mathbf{U} = S_{ii} = 0$):
+
+* **Left-hand side (True Reynolds Normal Stresses):**
+  $$-\rho \overline{u'_i u'_i} = -\rho \left(\overline{u'^2} + \overline{v'^2} + \overline{w'^2}\right) = -2\rho k$$
+  *(By definition, turbulent kinetic energy is $k = \frac{1}{2}\overline{u'_i u'_i}$.)*
+
+* **Right-hand side (Without the correction term):**
+  $$2\mu_t S_{ii} = 2\mu_t \left(\frac{\partial U_1}{\partial x_1} + \frac{\partial U_2}{\partial x_2} + \frac{\partial U_3}{\partial x_3}\right) = 0$$
+
+We have a contradiction: $-2\rho k = 0$, which would mean turbulence cannot exist!
+
+To fix this trace mismatch, we add an isotropic normal stress term divided equally among the three diagonal directions ($x, y, z$):
+
+$$-\rho \overline{u'_i u'_j} = \underbrace{2\mu_t S_{ij}}_{\text{Anisotropic (Deviatoric) Part}} - \underbrace{\frac{2}{3}\rho k \delta_{ij}}_{\text{Isotropic Part}}$$
+
+Now, when you take the trace ($\delta_{ii} = 1 + 1 + 1 = 3$), the right-hand side becomes $0 - \frac{2}{3}\rho k (3) = -2\rho k$, matching the left-hand side identically.
+
+## Step 3: Splitting the Hypothesis — Anisotropic vs. Isotropic Parts
+
+Looking closely at the complete Boussinesq equation, the front and back halves play two completely different physical roles:
+
+1. **The Front Part ($2\mu_t S_{ij}$) — The Anisotropic (Deviatoric) Part:**
+   * "Anisotropic" means direction-dependent. This term stretches and shears the turbulence differently depending on the local flow gradients ($S_{ij}$).
+   * Because its trace is zero in incompressible flow, it redistributes directional stresses without changing the total turbulent kinetic energy $k$.
+
+2. **The Latter Part ($-\frac{2}{3}\rho k \delta_{ij}$) — The Isotropic Part:**
+   * "Isotropic" means identical in all directions. Because $\delta_{ij}$ is the identity matrix ($1$s on the diagonal, $0$s off-diagonal), this term applies an equal "turbulent pressure" ($\frac{2}{3}\rho k$) in the $x$, $y$, and $z$ directions.
+   * By itself, if there is no mean strain ($S_{ij} = 0$), Boussinesq assumes turbulence is purely spherical and equal in every direction: $\overline{u'^2} = \overline{v'^2} = \overline{w'^2} = \frac{2}{3}k$.
+
+## Step 4: The Stagnation Point Anomaly (Normal Stress Matrix Breakdown)
+
+Now let's see what happens when flow approaches a 2D stagnation point along the $x$-axis (moving toward a wall at $x = 0$, slowing down in $x$ and spreading out in $y$).
+
+In incompressible flow near a stagnation point:
+* The flow decelerates in $x$: $\frac{\partial U}{\partial x} = -a$ (where $a > 0$ is the strain rate).
+* By continuity ($\frac{\partial U}{\partial x} + \frac{\partial V}{\partial y} = 0$), the flow accelerates outward in $y$: $\frac{\partial V}{\partial y} = +a$.
+* There is zero shear along the stagnation centerline ($\frac{\partial U}{\partial y} = \frac{\partial V}{\partial x} = 0$).
+
+Let's plug this into our normal stress matrix ($\overline{u'_i u'_j}$) using the Boussinesq hypothesis:
+
+$$\begin{bmatrix} \overline{u'^2} & \overline{u'v'} \\ \overline{u'v'} & \overline{v'^2} \end{bmatrix} = \begin{bmatrix} \frac{2}{3}k - 2\nu_t \frac{\partial U}{\partial x} & 0 \\ 0 & \frac{2}{3}k - 2\nu_t \frac{\partial V}{\partial y} \end{bmatrix} = \begin{bmatrix} \frac{2}{3}k + 2\nu_t a & 0 \\ 0 & \frac{2}{3}k - 2\nu_t a \end{bmatrix}$$
+
+Look at the two diagonal normal stresses:
+* $\overline{u'^2} = \frac{2}{3}k + 2\nu_t a$ *(artificially inflated)*
+* $\overline{v'^2} = \frac{2}{3}k - 2\nu_t a$ *(artificially shrunk—can even become negative, which is physically impossible for a squared velocity!)*
+
+### Why $k$ Explodes ($P_k$ Runaway)
+
+Now plug these Boussinesq normal stresses into the exact turbulent kinetic energy production equation ($P_k$):
+
+$$P_k = -\overline{u'_i u'_j}\frac{\partial U_i}{\partial x_j} = -\left(\overline{u'^2}\frac{\partial U}{\partial x} + \overline{v'^2}\frac{\partial V}{\partial y}\right)$$
+
+Substitute $\frac{\partial U}{\partial x} = -a$, $\frac{\partial V}{\partial y} = +a$, and our Boussinesq normal stresses:
+
+$$P_k = -\left[\left(\frac{2}{3}k + 2\nu_t a\right)(-a) + \left(\frac{2}{3}k - 2\nu_t a\right)(+a)\right]$$
+
+Notice how the isotropic $\frac{2}{3}k$ terms cancel out ($\frac{2}{3}ka - \frac{2}{3}ka = 0$), while the anisotropic strain terms add together:
+
+$$P_k = 4\nu_t a^2 = 2\nu_t S_{ij} S_{ij}$$
+
+In real physics, a stagnation point has irrotational straining (pure stretching/compression with zero rotation $\Omega_{ij} = 0$), which generates very little turbulence. Because Boussinesq ties normal stress anisotropy linearly to strain rate ($S_{ij}$), $P_k$ scales with $S^2$ (strain squared). As $k$ grows, $\nu_t \propto k^2/\varepsilon$ grows, which makes $P_k$ grow even faster—creating a runaway feedback loop that floods the stagnation region with fake turbulence.
+
+## Step 5: Adding True Anisotropy (How CFD Fixes the Anomaly)
+
+To fix the stagnation anomaly, CFD models break away from the linear Boussinesq assumption by introducing non-linear anisotropy or rotational awareness into the Reynolds stress tensor:
+
+$$\overline{u'_i u'_j} = \frac{2}{3}k \delta_{ij} - 2\nu_t S_{ij} + \underbrace{a_{ij}^{\text{non-linear}}}_{\text{True Anisotropy}}$$
+
+Modern RANS models handle this in three common ways:
+
+1. **Kato–Launder Modification (Replacing $S^2$ with $S\Omega$):**
+   * Instead of computing production as $P_k = \nu_t S^2$, Kato and Launder proposed $P_k = \nu_t S \Omega$, where $\Omega$ is the vorticity (rotation) rate.
+   * In boundary layers (simple shear), $S \approx \Omega$, so nothing changes. At a stagnation point, $\Omega = 0$, immediately shutting off the fake turbulence spike.
+
+2. **Realizability Limiters (Durbin / Realizable $k\text{-}\varepsilon$):**
+   * By enforcing mathematical "realizability" constraints (ensuring normal stresses $\overline{u'^2} \ge 0$ never go negative), the eddy viscosity coefficient $C_\mu$ automatically shrinks whenever strain rates ($S$) become huge, capping $P_k$.
+
+3. **Non-Linear Eddy Viscosity & Reynolds Stress Models (RSM):**
+   * Adding quadratic combinations of strain ($S_{ij}$) and rotation ($\Omega_{ij}$) tensors—or solving separate transport equations for each Reynolds stress component in RSM—allows the normal stresses to respond accurately to streamline curvature and irrotational strain without blowing up.
