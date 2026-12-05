@@ -59,8 +59,6 @@ Now, when you take the trace ($\delta_{ii} = 1 + 1 + 1 = 3$), the right-hand sid
 
 ## Step 3: Splitting the Hypothesis — Anisotropic vs. Isotropic Parts
 
-## Step 3: Splitting the Hypothesis — Anisotropic vs. Isotropic Parts
-
 To see why the front and back halves of the Boussinesq equation play two completely different physical roles, let's expand the full $3 \times 3$ Reynolds stress tensor ($-\rho \overline{u'_i u'_j}$) into its individual matrix components:
 
 $$-\rho \begin{bmatrix} \overline{u'^2} & \overline{u'v'} & \overline{u'w'} \\ \overline{v'u'} & \overline{v'^2} & \overline{v'w'} \\ \overline{w'u'} & \overline{w'v'} & \overline{w'^2} \end{bmatrix} = \underbrace{2\mu_t \begin{bmatrix} S_{xx} & S_{xy} & S_{xz} \\ S_{yx} & S_{yy} & S_{yz} \\ S_{zx} & S_{zy} & S_{zz} \end{bmatrix}}_{\text{Front: Anisotropic (Deviatoric) Part}} - \underbrace{\frac{2}{3}\rho k \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}}_{\text{Back: Isotropic Part}}$$
