@@ -18,7 +18,7 @@ Hybrid methods (such as PINO-TTOP, DiffusionPDE, and PCFM) enforce physical cons
 
 $$\|\tilde{u} - u^*\|_2 \ge \frac{\epsilon}{\sigma_{\min}(J_r(u^*))}$$
 
-Geometrically, the zero-residual manifold is nearly flat along the smallest singular vector of the residual Jacobian $J_r(u^*)$. A solver can drift far away from the true solution $u^*$ while still driving the PDE residual close to zero, all while paying a steep compute penalty for test-time backpropagation or Jacobian inversions.
+Geometrically, the zero-residual manifold is nearly flat along the smallest singular vector of the residual Jacobian $J_r(u^{\ast})$. A solver can drift far away from the true solution $u^*$ while still driving the PDE residual close to zero, all while paying a steep compute penalty for test-time backpropagation or Jacobian inversions.
 
 ## How ENS Works: Moving Physics from the Loss into the Input
 
