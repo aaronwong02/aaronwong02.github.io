@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Why k-ε Models Blow Up at Stagnation Points: From Boussinesq’s Hypothesis to the Stagnation Anomaly"
+title: "From Boussinesq’s Hypothesis to the k-ε Stagnation Anomaly"
 date: 2026-12-05
 ---
 
